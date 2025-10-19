@@ -1,0 +1,328 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background 0.4s, color 0.4s;
+}
+
+/* 🌙 กำหนดตัวแปรสีเริ่มต้น (Light Mode) */
+:root {
+  --bg: #f9f9f9;
+  --text: #222;
+  --accent: #00bcd4; /* สีเน้น (ฟ้า) */
+  --card-bg: #fff;
+}
+
+/* ☀️ กำหนดตัวแปรสีสำหรับ Dark Mode */
+body.dark {
+  --bg: #121212;
+  --text: #f5f5f5;
+  --accent: #3fa9f5; /* สีเน้น Dark Mode ที่เพิ่มเข้ามา */
+  --card-bg: #1e1e1e;
+}
+
+header {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 50px 0 30px;
+  position: relative;
+}
+
+header img.profile-pic {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+header button {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  color: white;
+  cursor: pointer;
+}
+
+nav {
+  background: #111;
+  text-align: center;
+  padding: 10px 0;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+nav a:hover, nav a.active {
+  color: var(--accent);
+}
+
+main.content {
+  flex: 1;
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+.project {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: transform 0.4s;
+}
+.project:hover {
+  transform: translateY(-6px);
+}
+.project img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* ⭐️ การแก้ไข: Footer เพื่อรองรับ Dark Mode */
+footer {
+  background: #111;
+  color: #ccc; /* สีเริ่มต้นสำหรับ Light Mode */
+  text-align: center;
+  padding: 15px 0;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* เพิ่ม: กำหนดสีข้อความใน Footer ให้เป็นสีหลัก (ขาว) เมื่ออยู่ใน Dark Mode */
+body.dark footer {
+    color: var(--text);
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+  opacity: 0;
+  animation: slideUp 1s forwards;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+@media (max-width: 600px) {
+  header h1 { font-size: 1.8rem; }
+  nav a { display: inline-block; margin: 5px 10px; }
+}
+
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+.info-box {
+  background: var(--card-bg); 
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px 30px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+body.dark .info-box {
+  background: var(--card-bg); 
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+}
+
+.info-box h3 {
+  margin-top: 0;
+  color: var(--accent); 
+  border-bottom: 2px solid var(--accent); 
+  padding-bottom: 5px;
+}
+
+.info-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0 0;
+}
+
+.info-box li {
+  margin: 10px 0;
+  font-size: 1.05em;
+}
+
+.info-box strong {
+  color: var(--accent); 
+}
+
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* *** Timeline Section *** */
+.timeline-section {
+  max-width: 800px;
+  margin: 30px auto;
+  text-align: left;
+}
+
+.timeline-section h3 {
+  color: var(--accent); 
+  text-align: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--accent); 
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.timeline {
+  position: relative;
+  margin: 20px 0;
+  padding-left: 30px;
+  border-left: 3px solid var(--accent); 
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 10px;
+  animation: fadeInUp 0.8s ease;
+}
+
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  background: var(--accent); 
+  border-radius: 50%;
+  position: absolute;
+  left: -9px;
+  top: 5px;
+}
+
+.timeline-content h4 {
+  margin: 0;
+  color: var(--accent); 
+}
+
+/* ⭐️ การแก้ไข: Timeline Date เพื่อรองรับ Dark Mode */
+.timeline-date {
+  display: block;
+  color: #888; /* สีเริ่มต้นสำหรับ Light Mode */
+  font-size: 0.9em;
+  margin-bottom: 5px;
+}
+
+/* เพิ่ม: กำหนดสีข้อความให้ชัดเจนขึ้นเมื่ออยู่ใน Dark Mode */
+body.dark .timeline-date {
+  color: var(--text); /* ใช้สีข้อความหลัก (ขาว) ใน Dark Mode */
+  opacity: 0.7; 
+}
+
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.contact-boxes {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.contact-box {
+  flex: 1 1 250px; 
+  background: var(--card-bg); 
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-box h3 {
+  color: var(--accent); 
+  margin-bottom: 10px;
+}
+
+.contact-box a {
+  text-decoration: none;
+  color: var(--text); 
+}
+
+.contact-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+body.dark .contact-box {
+  background: var(--card-bg); 
+}
+
+body.dark .contact-box a {
+  color: var(--text); 
+}
+
+@media (max-width: 768px) {
+  .contact-boxes {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
